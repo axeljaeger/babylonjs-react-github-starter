@@ -1,4 +1,4 @@
-import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
+import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera';
 import { Engine } from '@babylonjs/core/Engines/engine';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
@@ -9,8 +9,6 @@ import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { Scene } from '@babylonjs/core/scene';
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import type { ColorPreset } from '../components/Sidebar.tsx';
-
-const initialCameraPosition = new Vector3(0, 5, -10);
 
 const colorLookup: Record<ColorPreset, Color3> = {
   red: Color3.Red(),
@@ -31,7 +29,7 @@ export function useBabylonScene(
   const [fps, setFps] = useState(0);
 
   // BabylonJS draws these itself, so they are refs: a change does not render the component again
-  const cameraRef = useRef<FreeCamera>(null);
+  const cameraRef = useRef<ArcRotateCamera>(null);
   const sphereMaterialRef = useRef<StandardMaterial>(null);
 
   // Creates the scene once. In development, StrictMode runs this twice to check the cleanup function.
@@ -42,12 +40,17 @@ export function useBabylonScene(
     const engine = new Engine(canvas, true);
     const scene = new Scene(engine);
 
-    const camera = new FreeCamera(
-      'camera1',
-      initialCameraPosition.clone(),
+    // Circles around the center of the sphere
+    const camera = new ArcRotateCamera(
+      'camera',
+      -Math.PI / 2,
+      Math.PI / 3,
+      10,
+      new Vector3(0, 1, 0),
       scene,
     );
-    camera.setTarget(Vector3.Zero());
+    // resetCamera returns to this state
+    camera.storeState();
     camera.attachControl(canvas, true);
     cameraRef.current = camera;
 
@@ -94,10 +97,7 @@ export function useBabylonScene(
   }, [color]);
 
   function resetCamera() {
-    const camera = cameraRef.current;
-    if (!camera) return;
-    camera.position = initialCameraPosition.clone();
-    camera.setTarget(Vector3.Zero());
+    cameraRef.current?.restoreState();
   }
 
   return { fps, resetCamera };
