@@ -6,7 +6,7 @@ async function sphereColor(page: Page) {
   const [r, g, b] = await page.evaluate(async (url) => {
     const image = await createImageBitmap(await (await fetch(url)).blob());
     const context = new OffscreenCanvas(1, 1).getContext('2d');
-    context?.drawImage(image, -image.width * 0.5, -image.height * 0.45);
+    context?.drawImage(image, -image.width * 0.5, -image.height * 0.5);
     return Array.from(context?.getImageData(0, 0, 1, 1).data ?? []);
   }, `data:image/png;base64,${screenshot}`);
 
