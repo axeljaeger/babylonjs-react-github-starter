@@ -116,7 +116,7 @@ babylonjs-react-github-starter/
 
 The 3D scene lives in the custom hook `src/hooks/useBabylonScene.ts`. It includes:
 
-- A FreeCamera for navigation
+- An ArcRotateCamera that circles around the sphere
 - HemisphericLight for illumination
 - A sphere with a material
 - A ground plane

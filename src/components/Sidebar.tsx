@@ -25,7 +25,7 @@ export default function Sidebar({
     <details open className={styles.panel}>
       <summary>React + BabylonJS</summary>
       <span className={styles.label}>Sphere Color</span>
-      <div>
+      <div className={styles.colors}>
         {colors.map(({ value, label }) => (
           <label key={value} className={`${styles.color} ${styles[value]}`}>
             <input
